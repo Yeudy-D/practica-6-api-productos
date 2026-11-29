@@ -2,3 +2,5 @@ node_modules/
 /.vs
 /.postman
 /postman
+node_modules
+.env
