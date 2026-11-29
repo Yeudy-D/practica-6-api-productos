@@ -83,6 +83,7 @@ app.post('/productos', async (req, res) => {
         })
     }
 })
+
 // PUT /productos/:id - Actualizar un producto existente en MongoDB
 app.put('/productos/:id', async (req, res) => {
     try {
@@ -147,10 +148,9 @@ app.delete('/productos/:id', async (req, res) => {
             producto: productoEliminado
         })
     } catch (error) {
-        console.error('ERROR EN POST /productos:', error)
-        return res.status(500).json({
-            mensaje: 'Error al crear el producto',
-            error: error.message
-        })
+        if (error.name === 'CastError') {
+            return res.status(400).json({ mensaje: 'Id no valido' })
+        }
+        return res.status(500).json({ mensaje: 'Error al eliminar el producto' })
     }
 })
